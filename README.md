@@ -1,0 +1,1 @@
+Cloud Phone friendly version.

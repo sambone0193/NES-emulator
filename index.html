@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pinky (Cloud Phone friendly)</title>
+  <meta name="viewport" content="width=240, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="mobile.css">
+  <style>
+    html, body {
+      padding: 0;
+      margin: 0;
+      background: #000;
+      width: 240px;
+      height: 320px;
+      overflow: hidden;
+    }
+    #pinky-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 240px;
+      height: 288px;
+    }
+    iframe {
+      width: 240px;
+      height: 288px;
+      border: none;
+    }
+    #softkeys {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 240px;
+      height: 32px;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      padding: 0 8px;
+      box-sizing: border-box;
+    }
+    .softkey {
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="pinky-container">
+    <iframe src="https://koute.github.io/pinky-web/"></iframe>
+  </div>
+
+  <div id="softkeys">
+    <div id="lsk" class="softkey">MENU</div>
+    <div id="center" class="softkey">SELECT</div>
+    <div id="rsk" class="softkey">BACK</div>
+  </div>
+
+  <script>
+    document.addEventListener('keydown', (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        alert("Soft-Left (MENU) pressed");
+      }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        const focused = document.activeElement;
+        if (focused && typeof focused.click === 'function') {
+          focused.click();
+        }
+      }
+      else if (e.key === "Backspace") {
+        e.preventDefault();
+        history.back();
+      }
+    });
+
+    document.getElementById('lsk').addEventListener('click', () => {
+      alert("MENU (LSK) clicked");
+    });
+    document.getElementById('center').addEventListener('click', () => {
+      const focused = document.activeElement;
+      if (focused && typeof focused.click === 'function') focused.click();
+    });
+    document.getElementById('rsk').addEventListener('click', () => {
+      history.back();
+    });
+  </script>
+</body>
+</html>
